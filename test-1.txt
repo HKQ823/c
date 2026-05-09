@@ -1,0 +1,28 @@
+Part 1 – Analyze Login Activity
+cat auth.log
+grep "Failed" auth.log
+grep "Accepted" auth.log
+
+
+Part 2 – Identify Attacker
+grep "Failed" auth.log | awk '{print $11}' | sort | uniq -c | sort -nr
+
+
+Part 3 – Investigate Targeted User
+grep "185.50.10.10" auth.log | awk '{print $9}' | sort | uniq -c
+
+
+Part 4 – Confirm Successful Compromise
+grep "Accepted" auth.log | grep "185.50.10.10"
+
+
+Part 5 – Investigate Attacker Actions
+cat history.txt
+
+
+Part 6 – Detect Persistence
+cat cron.txt
+
+
+Part 7 – Analyze Network Activity
+cat network.txt
